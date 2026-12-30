@@ -1,5 +1,5 @@
 /**! 
- * @uiw/copy-to-clipboard v1.0.20 
+ * @uiw/copy-to-clipboard v1.0.21 
  * Copy to clipboard. 
  * 
  * Copyright (c) 2026 Kenny Wang 
@@ -40,10 +40,7 @@ function copyTextToClipboard(text, cb) {
   const el = document.createElement('textarea');
   el.value = text;
   el.setAttribute('readonly', '');
-  el.style = {
-    position: 'absolute',
-    left: '-9999px',
-  };
+  el.style = 'position: fixed; top: 0; left: -9999px;';
   document.body.appendChild(el);
   const selected = document.getSelection().rangeCount > 0 ? document.getSelection().getRangeAt(0) : false;
   el.select();
