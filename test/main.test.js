@@ -12,6 +12,19 @@ it('should handle document not available', () => {
   documentSpy.mockRestore();
 });
 
+it('should keep the textarea out of the page', () => {
+  let style;
+  document.execCommand = jest.fn(() => {
+    const { position, top, left } = document.querySelector('textarea').style;
+    style = { position, top, left };
+    return true;
+  });
+
+  copyTextToClipboard('Hello, world!');
+
+  expect(style).toEqual({ position: 'fixed', top: '0px', left: '-9999px' });
+});
+
 test('copyTextToClipboard should copy the text to the clipboard and return true', () => {
   const text = 'Hello, world!';
   const copied = jest.fn();
